@@ -1,0 +1,30 @@
+# Internal notes, briefs, and trackers
+BOTS.md
+CODY-BRIEF-*.md
+APPIMAGEHUB-BLURB.txt
+NOTES.md
+NOTES.md.*
+WAITING-ON-MANNY.md
+WAITING-ON-MANNY.md.*
+*.ods
+*.ods.*
+*.bak
+*.bak-*
+*~
+
+# Review shots, build output, and caches
+review/
+dist/
+build/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.AppImage
+
+# Local editor folders
+.claude/
+.cursor/
+
+# Local leftovers that are not part of the public source
+reference/
+pipewire/

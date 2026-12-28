@@ -1,0 +1,6 @@
+{
+  "name": "Treble Boost",
+  "gains_db": [0.0, 0.0, 0.0, 2.0, 4.0],
+  "balance": 0.0,
+  "comp_threshold_db": -18.0
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Flat",
+  "gains_db": [0.0, 0.0, 0.0, 0.0, 0.0],
+  "balance": 0.0,
+  "comp_threshold_db": -18.0
+}

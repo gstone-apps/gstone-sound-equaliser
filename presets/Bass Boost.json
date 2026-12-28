@@ -1,0 +1,6 @@
+{
+  "name": "Bass Boost",
+  "gains_db": [5.0, 6.0, 0.0, 0.0, 0.0],
+  "balance": 0.0,
+  "comp_threshold_db": -18.0
+}

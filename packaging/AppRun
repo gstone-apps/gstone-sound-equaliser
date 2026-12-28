@@ -1,0 +1,27 @@
+#!/bin/bash
+# gStone Sound Equaliser AppImage entry point.
+if [ -z "${APPDIR}" ]; then
+    self=$(readlink -f -- "$0")
+    export APPDIR="${self%/*}"
+fi
+if [ -f "${APPDIR}/opt/_internal/certs.pem" ]; then
+    export SSL_CERT_FILE="${APPDIR}/opt/_internal/certs.pem"
+fi
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONNOUSERSITE=1
+unset PYTHONPATH PYTHONHOME
+export PYTHONPATH="${APPDIR}/opt/app"
+if [ -d "${APPDIR}/usr/lib" ]; then
+    export LD_LIBRARY_PATH="${APPDIR}/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+if [ -d "${APPDIR}/usr/share" ]; then
+    if [ -z "${XDG_DATA_DIRS:-}" ]; then
+        export XDG_DATA_DIRS="${APPDIR}/usr/share:/usr/local/share:/usr/share"
+    else
+        case ":${XDG_DATA_DIRS}:" in
+            *":${APPDIR}/usr/share:"*) ;;
+            *) export XDG_DATA_DIRS="${APPDIR}/usr/share:${XDG_DATA_DIRS}" ;;
+        esac
+    fi
+fi
+exec "$APPDIR/opt/python3.13/bin/python3.13" -s -m gstone_light_eq "$@"

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -299,9 +300,33 @@ def save_user_presets(presets: dict[str, Preset], folder: Path | None = None) ->
     dest_dir.mkdir(parents=True, exist_ok=True)
     path = dest_dir / USER_SETTINGS_FILENAME
     text = json.dumps(_settings_payload(presets), indent=2) + "\n"
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    fd = None
+    tmp_path: Path | None = None
+    try:
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            dir=dest_dir,
+        )
+        tmp_path = Path(tmp_name)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            fd = None
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, path)
+        tmp_path = None
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
     return path
 
 
@@ -317,6 +342,12 @@ def reset_user_presets(folder: Path | None = None) -> dict[str, Preset]:
         leftover.unlink(missing_ok=True)
     except OSError:
         pass
+    if path.parent.is_dir():
+        for stale in path.parent.glob(f".{path.name}.*.tmp"):
+            try:
+                stale.unlink(missing_ok=True)
+            except OSError:
+                pass
     return default_presets()
 
 

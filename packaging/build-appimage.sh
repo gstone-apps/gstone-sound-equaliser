@@ -4,7 +4,7 @@
 # is not copied in. The xcb helpers, libxkbcommon, and libdbus are then
 # replaced with the Ubuntu 22.04 builds in gstone-build/libs (glibc 2.35).
 # Calf and LSP are not bundled. Each computer uses its own packages.
-# Build in /tmp. Set BASE, TOOL, and LIBS before running this script.
+# Build in a private temporary folder. Set BASE, TOOL, and LIBS before running this script.
 set -eu
 
 INVOKED=$0
@@ -15,7 +15,8 @@ esac
 ROOT=$(dirname "$(dirname "$(readlink -f "$INVOKED")")")
 VERSION=1.10
 NAME=gStone-Sound-Equaliser-${VERSION}-x86_64.AppImage
-WORK=${WORK:-/tmp/gstone-light-eq-appimage}
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/gstone-light-eq-appimage.XXXXXX")
+trap 'rm -rf -- "$WORK"' EXIT
 APPDIR=$WORK/AppDir
 OUT=$ROOT/dist
 
@@ -32,8 +33,7 @@ if [ ! -d "$LIBS" ]; then
     exit 1
 fi
 
-rm -rf "$WORK"
-mkdir -p "$WORK" "$OUT"
+mkdir -p "$OUT"
 cd "$WORK"
 "$BASE" --appimage-extract >/dev/null
 mv squashfs-root "$APPDIR"

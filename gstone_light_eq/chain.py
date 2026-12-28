@@ -32,6 +32,14 @@ def _fmt(value: float) -> str:
     return f"{value:.10g}"
 
 
+def _spa_quoted(value: str) -> str:
+    """Quote a PipeWire config string. Reject newlines; escape quotes and backslashes."""
+    if "\n" in value or "\r" in value:
+        raise ValueError("A PipeWire name cannot contain a newline.")
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
 def _bq_node(name: str, sections_by_rate: dict[int, object]) -> str:
     lines = [
         "                    {",
@@ -235,7 +243,7 @@ def render_conf(preset: Preset, target_sink: str | None) -> str:
         )
 
     if target_sink:
-        target_line = f'                target.object = "{target_sink}"'
+        target_line = f"                target.object = {_spa_quoted(target_sink)}"
     else:
         target_line = "                # target.object is filled in when Light EQ is switched on"
 

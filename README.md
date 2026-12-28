@@ -62,4 +62,4 @@ GNU General Public License v3.0 (GPLv3). © Wayne Fletcher (gStone)
 
 ---
 
-**About the build:** I design and test this myself, with Cursor and Grok Bot helping write the code. Every release is checked and tested on clean machines before it goes up, and the full source is right here if you want a look.
+**How these apps are built:** I design and test every app myself, with Cursor and Grok Bot helping write and review the code. Every release is checked by two separate systems, tested on clean machines before it goes up, and the full source code is open on GitHub for anyone to inspect.

@@ -14,6 +14,8 @@ So between my failing hearing and wanting a more balanced, dynamic sound, I desi
 
 If you think it can be improved, have a look in **Settings** and email me with your thoughts. Can't promise, but if it sticks to the KISS principle, I might add it.
 
+More gStone apps: https://gstone-apps.github.io/
+
 ![gStone Sound Equaliser — Dark Theme](docs/screenshots/gstone-sound-equaliser-dark.png)
 ![gStone Sound Equaliser — Light Theme](docs/screenshots/gstone-sound-equaliser-light.png)
 
